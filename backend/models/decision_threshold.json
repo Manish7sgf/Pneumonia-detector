@@ -1,0 +1,12 @@
+{
+  "decision_threshold": 0.5599999999999997,
+  "target_sensitivity": 0.95,
+  "validation_metrics": {
+    "true_positives": 8,
+    "true_negatives": 4,
+    "false_positives": 4,
+    "false_negatives": 0,
+    "sensitivity": 1.0,
+    "specificity": 0.5
+  }
+}

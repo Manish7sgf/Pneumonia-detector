@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0B1120;
+  --navy-light: #111827;
+  --cyan: #00D4FF;
+  --red: #FF3B3B;
+  --green: #00C48C;
+  --border: #1E2D3D;
+  --amber: #FFB020;
+  --orange: #FB9C3F;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'DM Sans', sans-serif;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--navy) 0%, #0a0f1f 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--navy) 0%, #0a0f1f 100%);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(17, 24, 39, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.2);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.4);
+}
+
+/* Scrollbar for Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 212, 255, 0.2) rgba(17, 24, 39, 0.5);
+}
+
+/* Utility classes */
+.font-mono {
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.02em;
+}
+
+.font-sans {
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Upload zone */
+.upload-zone {
+  border: 2px dashed rgba(0, 212, 255, 0.3);
+  background-color: rgba(0, 212, 255, 0.02);
+  transition: all 0.3s ease;
+  border-radius: 12px;
+}
+
+.upload-zone:hover {
+  border-color: rgba(0, 212, 255, 0.6);
+  background-color: rgba(0, 212, 255, 0.05);
+}
+
+.upload-zone.drag-over {
+  border-color: var(--cyan);
+  background-color: rgba(0, 212, 255, 0.08);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+/* Pulse animation for status dot */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  border: 2.5px solid rgba(0, 212, 255, 0.1);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  background-color: rgba(11, 17, 32, 0.9);
+  backdrop-filter: blur(4px);
+}
+
+/* Result enter animation */
+@keyframes result-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-enter {
+  animation: result-enter 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Smooth transitions */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Focus styles */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth hover effects */
+a {
+  transition: color 0.2s ease;
+}
+
+/* Professional shadows */
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--cyan) 0%, #00A8CC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Badge styles */
+.badge-success {
+  background-color: rgba(0, 196, 140, 0.1);
+  color: var(--green);
+  border: 1px solid rgba(0, 196, 140, 0.3);
+}
+
+.badge-danger {
+  background-color: rgba(255, 59, 59, 0.1);
+  color: var(--red);
+  border: 1px solid rgba(255, 59, 59, 0.3);
+}
+
+.badge-warning {
+  background-color: rgba(255, 176, 32, 0.1);
+  color: var(--amber);
+  border: 1px solid rgba(255, 176, 32, 0.3);
+}
+
+/* Table hover effect */
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(0, 212, 255, 0.03);
+}
+
+/* Accessibility: respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .result-enter,
+  .pulse-dot,
+  .animate-pulse,
+  .spinner {
+    animation: none !important;
+  }
+
+  button:hover:not(:disabled),
+  .card-hover:hover {
+    transform: none !important;
+  }
+}

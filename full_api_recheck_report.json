@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "total_files": 624,
+    "successful": 624,
+    "failed": 0,
+    "elapsed_sec": 968.12,
+    "throughput_img_per_min": 38.67,
+    "normal_total": 234,
+    "normal_correct": 197,
+    "pneumonia_total": 390,
+    "pneumonia_correct": 363,
+    "specificity_percent": 84.19,
+    "sensitivity_percent": 93.08,
+    "overall_accuracy_percent": 89.74,
+    "average_confidence": 0.895
+  },
+  "errors": []
+}
